@@ -1,0 +1,88 @@
+{
+  "model": "CatBoost regressor, trained on log(Nu), predictions exponentiated",
+  "predicts": "Nu = h Dh / k_f, the local flow boiling Nusselt number",
+  "fluid": "nPFH (n-perfluorohexane, FC-72)",
+  "facility": "NASA Flow Boiling and Condensation Experiment (FBCE) Flow Boiling Module",
+  "features": [
+    "Bo",
+    "Ja_sub",
+    "xe",
+    "x",
+    "inv_Xtt",
+    "We_f",
+    "Re_fo",
+    "Re_go",
+    "Fr_fo_inv",
+    "Bd_theta",
+    "g_Rat",
+    "P_r",
+    "D_Rat",
+    "Fr_theta"
+  ],
+  "hyperparameters": {
+    "iterations": 1200,
+    "learning_rate": 0.05,
+    "depth": 8,
+    "l2_leaf_reg": 3.0,
+    "loss_function": "RMSE",
+    "random_seed": 0
+  },
+  "trained_on": {
+    "measurements": 29226,
+    "test_runs": 506,
+    "campaigns": [
+      "2015 ground",
+      "2016 ground",
+      "2021 MST ground",
+      "2022 ISS"
+    ]
+  },
+  "accuracy_of_this_configuration": {
+    "protocol": "5-fold StratifiedGroupKFold on test run, stratified by environment x orientation x heating; pooled out-of-fold",
+    "MAPE": 10.877,
+    "RMSPE": 17.717,
+    "MBE": 1.575,
+    "R2": 0.891,
+    "xi30": 95.371,
+    "xi50": 98.755
+  },
+  "applicability": {
+    "G_kg_m2_s": [
+      172.7936,
+      3200.0998
+    ],
+    "q_w_W_m2": [
+      17968.8597,
+      550738.0454
+    ],
+    "xe": [
+      -0.6025,
+      0.9521
+    ],
+    "P_kPa": [
+      102.16,
+      238.44
+    ],
+    "Dh_mm": [
+      3.3333,
+      3.3333
+    ],
+    "D_Rat": [
+      0.1667,
+      0.3333
+    ],
+    "gravity_m_s2": [
+      0.0,
+      9.81
+    ],
+    "orientation_deg": [
+      -90.0,
+      0.0,
+      90.0,
+      123.0,
+      180.0
+    ]
+  },
+  "catboost_version": "1.2.10",
+  "note": "The model was fitted on all measurements listed under trained_on, so its error on those measurements is not an estimate of its error on new ones. The figures under accuracy_of_this_configuration come from the held-out protocol described there and are the ones to quote."
+}
