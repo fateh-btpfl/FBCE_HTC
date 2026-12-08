@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Predict the local flow boiling heat transfer coefficient from a CSV.
 
-    python3 predict.py example/example_input.csv -o out.csv
+    python3 predict.py points.csv -o out.csv
 
 The input CSV needs one row per operating point and the columns listed by
 `python3 predict.py --columns`. Output adds Nu, h and in_range.

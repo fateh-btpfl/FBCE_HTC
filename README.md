@@ -40,8 +40,8 @@ point = dict(
 )
 
 out = predict(pd.DataFrame([point]))
-out.h         # 8331.2  heat transfer coefficient, W m-2 K-1
-out.Nu        # 447.1   Nusselt number, what the model actually predicts
+out.h         # 8743.5  heat transfer coefficient, W m-2 K-1
+out.Nu        # 469.2   Nusselt number, what the model actually predicts
 out.in_range  # True    False where the point sits outside the fitted envelope
 ```
 
@@ -58,12 +58,12 @@ the prediction is exponentiated. Scored on held-out **test runs**:
 
 | | |
 |---|---|
-| MAPE | 10.88% |
-| RMSPE | 17.72% |
-| MBE | +1.58% |
-| *R*² (on *Nu*) | 0.891 |
-| within ±30% | 95.4% |
-| within ±50% | 98.8% |
+| MAPE | 10.69% |
+| RMSPE | 17.60% |
+| MBE | +1.93% |
+| *R*² (on *Nu*) | 0.894 |
+| within ±30% | 95.2% |
+| within ±50% | 98.7% |
 
 Pooled out-of-fold over all 29,226 measurements, five-fold cross validation grouped by
 test run and stratified by gravity environment, channel orientation and heating
@@ -72,14 +72,16 @@ configuration. Full detail in `model/model_card.json`.
 Grouping by run is what makes that number mean anything. The heat transfer coefficient
 is local, so one run contributes many measurements that differ only slightly; dealing
 them out at random puts a near-duplicate of each held-out point in the training set and
-drops the reported error by about 3.5 points for no real reason.
+lowers the reported error for no real reason. On the ISS measurements, dividing at
+random instead of by run lowers the reported error from 13.3% to 10.2%.
 
 Two further things to be clear about. The shipped file was refitted on every
 measurement, so its error on the training data is not an estimate of its error on yours;
 the figures above come from the held-out protocol and are the ones to quote. And the
-model was fitted on four campaigns from one facility, so 10.88% describes new runs on
-that facility. Two of its own Earth-gravity campaigns disagree with each other by about
-22%, which is the scale to expect when moving to different apparatus.
+model was fitted on four campaigns from one facility, so 10.69% describes new runs on
+that facility. A model trained on one subcooled ground campaign and tested on the other
+gives 18% in one direction and 27% in the other, which is the scale to expect when
+moving to different apparatus.
 
 ---
 
@@ -101,8 +103,8 @@ that facility. Two of its own Earth-gravity campaigns disagree with each other b
 statement that the accuracy above does not cover it.
 
 **Gravity is the one to watch.** The study behind this model found that a model trained
-only in Earth gravity does not transfer to orbit: zero-shot ground-to-ISS error is about
-65%, against 11% in distribution, and removing the gravity-bearing inputs recovers only
+only in Earth gravity does not transfer to orbit: zero-shot ground-to-ISS error is 64 to
+71% depending on the configuration, against 11% in distribution, and removing the gravity-bearing inputs recovers only
 a few points of that. The shipped model was fitted on both environments, so it
 interpolates between them, but do not read that as evidence that it would extrapolate to
 a gravity level it has never seen, such as lunar or Martian.
@@ -128,8 +130,8 @@ This repository is for prediction only.
 If you use this model, please cite the paper (under review; this line will be updated on
 acceptance) and the FBCE facility papers:
 
-- M.F. Mehmood, I. Mudawar, *Local flow boiling heat transfer coefficient of FC-72 in
-  Earth gravity and microgravity onboard the International Space Station*, under review.
+- M.F. Mehmood, I. Mudawar, *NuGrav: from black-box models to correlations for local
+  flow boiling heat transfer coefficient onboard the International Space Station*, under review.
 - I. Mudawar, V.S. Devahdhanush, S.J. Darges, M.M. Hasan, H.K. Nahra, R.
   Balasubramaniam, J.R. Mackey, *Flow boiling in a rectangular channel: Part 1*,
   Int. J. Heat Mass Transf. 207 (2023).

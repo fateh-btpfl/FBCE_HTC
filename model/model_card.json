@@ -20,13 +20,15 @@
     "Fr_theta"
   ],
   "hyperparameters": {
-    "iterations": 1200,
-    "learning_rate": 0.05,
-    "depth": 8,
-    "l2_leaf_reg": 3.0,
+    "iterations": 900,
+    "learning_rate": 0.11316951315415472,
+    "depth": 7,
+    "l2_leaf_reg": 7.249957290777346,
     "loss_function": "RMSE",
     "random_seed": 0
   },
+  "hyperparameter_selection": "Chosen on all measurements by the same procedure the held-out protocol applies inside each training partition: Optuna TPE search (seed 0) of 45 trials (25, then two rounds of 10 with automatic widening of any range whose best value sits on a bound), base ranges iterations 300 to 2000 step 100, learning_rate 0.01 to 0.3 log, depth 4 to 10, l2_leaf_reg 0.01 to 30 log; objective the mean absolute percentage error in Nu on a holdout of 20% of the test runs (grouped by run, seed 0). The model was then refitted on every measurement. Best holdout error 11.01% at trial 21 of 45; no range needed widening.",
+  "data_version": "Equilibrium quality of the 2016 ground campaign corrected (recomputed from the measured inlet state and heater power with the reduction used for the 2021 MST and 2022 ISS campaigns); the measured heat transfer coefficients are unchanged.",
   "trained_on": {
     "measurements": 29226,
     "test_runs": 506,
@@ -38,13 +40,13 @@
     ]
   },
   "accuracy_of_this_configuration": {
-    "protocol": "5-fold StratifiedGroupKFold on test run, stratified by environment x orientation x heating; pooled out-of-fold",
-    "MAPE": 10.877,
-    "RMSPE": 17.717,
-    "MBE": 1.575,
-    "R2": 0.891,
-    "xi30": 95.371,
-    "xi50": 98.755
+    "protocol": "Nested: 5-fold StratifiedGroupKFold on test run, stratified by environment x orientation x heating; in each fold the hyperparameters were re-selected on the training runs alone by the search described under hyperparameter_selection; pooled out-of-fold. These figures estimate the accuracy of this training procedure on new runs of this facility; they are not the error of the shipped file on its own training data.",
+    "MAPE": 10.686,
+    "RMSPE": 17.598,
+    "MBE": 1.932,
+    "R2": 0.894,
+    "xi30": 95.196,
+    "xi50": 98.662
   },
   "applicability": {
     "G_kg_m2_s": [
@@ -79,9 +81,9 @@
       -90.0,
       0.0,
       90.0,
-      123.0,
       180.0
-    ]
+    ],
+    "orientation_note": "Orientations listed are those of the Earth-gravity measurements. In orbit (g = 0) every orientation-dependent input is zero, so theta has no effect on the prediction there."
   },
   "catboost_version": "1.2.10",
   "note": "The model was fitted on all measurements listed under trained_on, so its error on those measurements is not an estimate of its error on new ones. The figures under accuracy_of_this_configuration come from the held-out protocol described there and are the ones to quote."

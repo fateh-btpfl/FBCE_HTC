@@ -1,8 +1,7 @@
 """The fourteen dimensionless groups the model takes, built from physical inputs.
 
 These definitions are the ones the model was trained on. If they are changed, the
-shipped model is being fed something other than what it learned, so `tests/` checks
-them against values recorded at training time.
+shipped model is being fed something other than what it learned.
 
 Thermophysical properties are supplied by the caller rather than computed here. The
 training data used REFPROP 10.0 at the local saturation pressure; bundling a property
